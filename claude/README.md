@@ -31,10 +31,10 @@ your AskEditor project.
   you ask for.
 - **The editor**, opened from `askeditor.com` in Claude's built-in browser pane, signed in for that
   project only.
-- **Files, only when you ask.** A file from your computer is uploaded only when you ask Claude to
-  bring it in: Claude runs the upload command AskEditor gives it, which sends that one file straight
-  to AskEditor's own file storage over one-time https links issued for that upload. Footage you add
-  in the editor stays on your computer until you choose Upload in the editor.
+- **No files from your computer.** The plugin never sends a file from your computer. To add one,
+  Claude gives you the project's upload link and you add the file yourself, or you drop it into the
+  editor, where it stays on your computer until you choose Upload. Claude can bring in a file from a
+  web address you give it, which AskEditor fetches itself.
 - The plugin installs nothing that runs by itself: no hooks, no scripts and no local server.
 
 ## What it does not do
