@@ -1,10 +1,15 @@
 {
   "mcpServers": {
     "askeditor": {
+      "type": "streamable-http",
       "url": "https://mcp.askeditor.com/mcp",
-      "oauth_resource": "https://mcp.askeditor.com/mcp",
-      "http_headers": {
-        "X-AskEditor-Surface": "codex"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "dcr" }
+          }
+        }
       }
     }
   }

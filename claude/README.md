@@ -1,7 +1,7 @@
 # AskEditor
 
 Edit and make videos in [AskEditor](https://askeditor.com) from Claude, with the editor open beside
-the chat. Ask for a cut, captions, music, titles, a hook or a motion graphic, and watch the timeline
+the chat. Ask for a cut, captions, a music track you have, titles, a hook or a motion graphic, and watch the timeline
 change in front of you. You can adjust anything by hand at any time, and every change is saved to
 your AskEditor project.
 
@@ -36,6 +36,11 @@ your AskEditor project.
   to AskEditor's own file storage over one-time https links issued for that upload. Footage you add
   in the editor stays on your computer until you choose Upload in the editor.
 - The plugin installs nothing that runs by itself: no hooks, no scripts and no local server.
+
+## What it does not do
+
+It makes no music: no tool makes a song, a music bed or a sound effect from words. Claude can put a
+track you already have on the timeline.
 
 ## What it costs
 

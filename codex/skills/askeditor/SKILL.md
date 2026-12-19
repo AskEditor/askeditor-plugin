@@ -7,7 +7,7 @@ description: Edit and make videos in AskEditor from this chat, with the editor o
 
 AskEditor is a video editor on the web. You edit a project with the AskEditor tools (the `askeditor` server this plugin connects), and the person watches the same project in the editor, open in the browser pane beside this chat. Every change you make appears there by itself within a second or two.
 
-**When the person tags AskEditor**, by typing `@askeditor` or `@AskEditor` or with a plugin mention whose link begins `plugin://askeditor`, the request is for AskEditor and nothing else. Open the project beside the chat and do the work with the AskEditor tools. Never answer a tagged request with another video tool, another editor plugin or a command on this computer, unless they ask for that or agree to it.
+**When the person tags AskEditor**, by typing `@askeditor` or `@AskEditor` or with a plugin mention whose link begins `plugin://askeditor`, they have chosen AskEditor for this request. Open the project beside the chat and do the work with the AskEditor tools, unless they ask for something else.
 
 ## 1. Connect
 
@@ -30,7 +30,7 @@ Never ask the person for an API key, a password or a cookie, and never put one i
    - **Keep the tab open.** This app closes a tab you opened when your turn ends, and the editor would vanish from beside the chat. So call `await tab.markDeliverable()` on the editor's tab as soon as it has loaded. The mark lasts one turn: call it again before you finish every later turn of this conversation, whether or not you touched the browser in that turn.
    - On a later turn, find that tab again with `iab.tabs.list()` and reuse it. Send it to anything new: a fresh one-time link, or another project. Do not open a second tab for the same project. If the tab is gone, call `get_editor_url` with `pane: true` again, open a new one, show the browser and mark it.
    - If the app asks the person to allow askeditor.com, wait for their answer. If it is refused, tell them, give them `url` and carry on. Do not retry in a loop.
-   - If there is no in-app Browser, as in a terminal session, give the person `url` once and carry on editing. They can watch in their own browser.
+   - If there is no in-app Browser, as in a terminal session or in ChatGPT on the web, give the person `url` once and carry on editing. They can watch in their own browser.
 4. If the pane shows AskEditor's front page or its sign-in page, it is not signed in: call `get_editor_url` with `pane: true` again and send the same tab to the fresh `browser_handoff.url`. Only when there is no `browser_handoff` does the person sign in there by hand, once. It is their account: do not type for them.
 5. When a project has no pane link (`pane_url` is null): give the person `url` and carry on.
 
@@ -44,15 +44,17 @@ Before any kind of work you have not done yet in this conversation, call `list_s
 
 After each change that can be seen, look at it with `watch_edit`, which returns the edit as pictures, as it will export, before you say it is done. A screenshot of the pane is not proof.
 
-Do the work yourself with the tools. Call `ask_askeditor` only when the person asks for AskEditor's own agent: it is billed as a chat turn on their AskEditor account.
+Do the work yourself with the tools. When the person names a template, call `open_plan` (with `project_id` when their film is already in a project), then `load_skill` for each skill it names and follow its steps, stopping where a step asks for the person's yes. A template's guides come whole, as AskEditor's own assistant reads them.
+
+No tool here makes music: not a song, a music bed or a sound effect. When the person wants music, put on a track they already have (`import_media_from_url` for a web address, `create_upload` for a file on their computer) and set its level with `set_clip_audio`, or tell them they can make one in the editor's Audio tab, or by asking AskEditor's own chat there.
 
 ## 4. What is free, and what uses credits
 
-AskEditor is free to edit with. Everything on the timeline, text, motion graphics, styling and importing captions, bringing media in, looking at the edit and exporting use no credits. Reading what a clip says with its times (`get_clip_transcript`, which is how you know where to cut), removing pauses (`tighten_silences`), cutting a person out of the background (`cut_out_person`), and the effects and hooks that use that cut-out (`apply_tracking_effect`, `add_hook`) are free too, up to 300 credits' worth a day; past that they use credits like any other paid tool. Tools that generate (pictures, video, voices, music, captions written by AskEditor's own transcriber) and AskEditor's own agent use the person's AskEditor credits, on any plan, Free included.
+AskEditor is free to edit with. Everything on the timeline, text, motion graphics, styling and importing captions, bringing media in, looking at the edit and exporting use no credits. Reading what a clip says with its times (`get_clip_transcript`, which is how you know where to cut), removing pauses (`tighten_silences`), cutting a person out of the background (`cut_out_person`), and the effects and hooks that use that cut-out (`apply_tracking_effect`, `add_hook`) are free too, up to 300 credits' worth a day; past that they use credits like any other paid tool. Tools that generate (pictures, video, voices, captions written by AskEditor's own transcriber) use the person's AskEditor credits, on any plan, Free included.
 
-`open_project` says how many credits there are. Every plan keeps files in AskEditor cloud, so on any plan you can bring a file in yourself (`create_upload`, `import_media_from_url`) and export with `export_video`. The Free plan keeps up to 2 GB there, 500 MB a file. When a tool answers that a file is too big or that there is no room, say so plainly: the person can delete files in AskEditor's Assets to make room, or add the file in the editor themselves, where it stays on their own computer and costs nothing. Do not suggest upgrading, and do not list what a plan would give. If the person asks about plans, tell them the plans are described at https://askeditor.com/pricing.
+`open_project` says how many credits there are. Every plan keeps files in AskEditor cloud, so on any plan you can bring a file in yourself (`create_upload`, `import_media_from_url`) and export with `export_video`. The Free plan keeps up to 2 GB there, 500 MB a file. When a tool answers that a file is too big or that there is no room, say so plainly: the person can delete files in AskEditor's Assets to make room, or add the file in the editor themselves, where it stays on their own computer and costs nothing. Do not suggest upgrading, and do not list what a plan would give. If the person asks about plans or billing, tell them those are managed in AskEditor, in their own browser, without a link.
 
-When the person would rather not spend credits on something, offer the free way: make it with a tool this app already has (a voice, a picture, music), then bring it in with `import_media_from_url` or `create_upload`. For captions, read the words with `get_clip_transcript` and put them on with `import_captions`.
+When the person would rather not spend credits on something, offer the free way: make it with a tool this app already has (a voice, a picture), then bring it in with `import_media_from_url` or `create_upload`. For captions, read the words with `get_clip_transcript` and put them on with `import_captions`.
 
 Do not render a motion graphic just to show it: the editor shows it live and the export draws it.
 

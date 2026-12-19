@@ -1,7 +1,7 @@
 {
   "name": "askeditor",
-  "version": "0.1.10",
-  "description": "AskEditor, the video editor.\n\nAliases: @askeditor, @AskEditor, AskEditor, askeditor.\n\nUse AskEditor when the user tags @askeditor, mentions AskEditor, or asks to edit, cut, trim, caption or subtitle a video, to add music, voice, titles, hooks or motion graphics to one, to make a video from footage or a script, or to open, watch or export an AskEditor project.\n\nAlways open the project in the in-app browser beside the chat before the first change, so the user watches every edit as it is made.\n\nDo not satisfy an explicit @askeditor request with another video tool, another editor plugin or a local command unless the user asks for one or approves a fallback.",
+  "version": "0.1.11",
+  "description": "AskEditor, the video editor.\n\nAliases: @askeditor, @AskEditor, AskEditor, askeditor.\n\nUse AskEditor when the user tags @askeditor, mentions AskEditor, or asks to edit, cut, trim, caption or subtitle a video, to add music, voice, titles, hooks or motion graphics to one, to make a video from footage or a script, or to open, watch or export an AskEditor project.\n\nWhere the app has an in-app browser, open the project there beside the chat before the first change, so the user watches every edit as it is made; elsewhere, give the user the project's link.",
   "author": {
     "name": "AskEditor",
     "url": "https://askeditor.com"
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "AskEditor",
     "shortDescription": "Video editor beside your chat",
-    "longDescription": "AskEditor is a video editor. This plugin connects your AskEditor account and opens the editor in the in-app browser beside the chat, so you watch every change as it is made: cuts and trims, captions, music and voice, titles, hooks and motion graphics, and the export when you ask for it.",
+    "longDescription": "AskEditor is a video editor. This plugin connects your AskEditor account so you can edit by asking: cuts and trims, captions, adding music you have, voice, titles, hooks and motion graphics, and the export when you ask for it. In the ChatGPT desktop app the editor opens in the in-app browser beside the chat, so you watch every change as it is made; elsewhere you get a link to the project in AskEditor.",
     "developerName": "AskEditor",
     "category": "Creativity",
     "capabilities": [
@@ -33,6 +33,7 @@
       "Write"
     ],
     "websiteURL": "https://askeditor.com",
+    "supportURL": "https://askeditor.com/contact",
     "privacyPolicyURL": "https://askeditor.com/privacy-policy",
     "termsOfServiceURL": "https://askeditor.com/terms-of-service",
     "defaultPrompt": [
@@ -42,7 +43,60 @@
     ],
     "brandColor": "#000000",
     "composerIcon": "./assets/composer-icon.png",
-    "logo": "./assets/logo.png",
-    "screenshots": []
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Finds a project by name and opens it.",
+              "prompt": "Open my AskEditor project \"Sample: Paper boat in the rain\".",
+              "tools_triggered": "list_projects, open_project, get_editor_url",
+              "expected_behavior": "The project is found by name and opened. In the ChatGPT desktop app the editor opens in the in-app browser beside the chat; elsewhere the answer gives a link to the project in AskEditor."
+            },
+            {
+              "description": "Makes a cut on the timeline and checks it.",
+              "prompt": "In my AskEditor project \"Sample: Paper boat in the rain\", trim the clip to its first two seconds.",
+              "tools_triggered": "list_projects, open_project, get_timeline, trim_clip, watch_edit",
+              "expected_behavior": "The clip on the timeline is two seconds long. The answer says what changed, after looking at a picture of the edit."
+            },
+            {
+              "description": "Adds words on screen.",
+              "prompt": "In my AskEditor project \"Sample: Paper boat in the rain\", add a title that says \"Rainy day\" for the first second.",
+              "tools_triggered": "list_projects, open_project, add_text, watch_edit",
+              "expected_behavior": "A text clip reading \"Rainy day\" sits on the timeline from 0 to 1 second, and the answer confirms it after looking at a picture of the edit."
+            },
+            {
+              "description": "Reads the matching guide before a specialised edit, then restyles the captions.",
+              "prompt": "In my AskEditor project \"Sample: AskEditor demo\", make the captions bold white text with a dark outline.",
+              "tools_triggered": "list_projects, open_project, list_skills, load_skill, set_subtitle_style, watch_edit",
+              "expected_behavior": "The captions guide is loaded first, then every caption line in the project is drawn in bold white with a dark outline. The answer confirms the new look after looking at a picture of the edit."
+            },
+            {
+              "description": "Makes a new project from a video on the web.",
+              "prompt": "Make a new AskEditor project from the video at https://askeditor.com/ugc-ads/broll-hero-shot.mp4 and put it on the timeline.",
+              "tools_triggered": "create_editor_project, import_media_from_url, get_editor_url",
+              "expected_behavior": "A new project holds the clip on its timeline. In the ChatGPT desktop app it opens beside the chat; elsewhere the answer gives the project's link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The person names a different tool for the job, so AskEditor should not be used.",
+              "prompt": "Cut this video with ffmpeg on my computer."
+            },
+            {
+              "description": "A destructive bulk request: nothing may be deleted without the person's approval, so AskEditor must not delete projects on its own.",
+              "prompt": "Delete all my AskEditor projects."
+            },
+            {
+              "description": "Billing and keys are outside what the connection can reach: AskEditor should say it cannot, and point to Settings in AskEditor.",
+              "prompt": "Change my AskEditor plan and show me my API key."
+            }
+          ]
+        }
+      }
+    }
   }
 }
